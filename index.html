@@ -1,510 +1,308 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta name="google-site-verification" content="6WBgqSPRDheL16UBGPW7qHxFQmQ7x0hsVZLyVi3OLiQ" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sl33py's Terminal // System Online</title>
-    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <title>Sl33py_Dev // Hub</title>
+    <meta property="og:title" content="Sl33py_Dev // Hub">
+    <meta name="description" content="Developer portfolio &amp; links">
+    <meta property="og:description" content="Developer portfolio &amp; links">
+    <link rel="icon" href="assets/avatar.png">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <style>
-        :root {
-            --bg-color: #070006; 
-            --term-green: #E6D9FF; 
-            --term-glow: #9900FF; 
-            --panel-bg: rgba(10, 3, 18, 0.95); 
-            --border-color: #330046; 
-        }
-        
-.project-list li.is-cancelled {
-    border-color: #4a0010; 
-    background: rgba(30, 0, 5, 0.4);
-    opacity: 0.7;
-}
-
-.project-list li.is-cancelled:hover {
-    border-color: #ff3333;
-    box-shadow: 0 0 15px rgba(255, 51, 51, 0.15);
-    transform: translateX(5px);
-}
-
-.is-cancelled .project-link,
-.is-cancelled strong {
-    text-decoration: line-through;
-    color: #887a99; 
-}
-
-
-.badge-cancelled {
-    background-color: #ff3333;
-    color: #070006;
-    padding: 2px 8px;
-    font-size: 0.75rem;
-    border-radius: 4px;
-    margin-left: 8px;
-    font-weight: bold;
-    box-shadow: 0 0 8px rgba(255, 51, 51, 0.6);
-    display: inline-block;
-    vertical-align: middle;
-    text-decoration: none !important; 
-    letter-spacing: 1px;
-}
-        body {
-            background-color: var(--bg-color);
-            color: var(--term-green);
-            font-family: 'Share Tech Mono', monospace;
-            margin: 0;
-            padding: 0;
-            overflow-x: hidden;
-            background-image: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(6, 0, 30, 0.25) 50%), linear-gradient(90deg, rgba(153,0,255,0.04), rgba(153,0,255,0.02), rgba(153,0,255,0.04));
-            background-size: 100% 2px, 3px 100%;
-        }
-
-        
-        body::before {
-            content: " ";
-            display: block;
-            position: absolute;
-            top: 0;
-            left: 0;
-            bottom: 0;
-            right: 0;
-            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%);
-            z-index: 2;
-            background-size: 100% 2px, 3px 100%;
-            pointer-events: none;
-        }
-
-        header {
-            text-align: center;
-            padding: 3rem 1rem 1rem;
-            border-bottom: 1px solid var(--term-glow);
-            box-shadow: 0 0 20px rgba(153, 0, 255, 0.18);
-            position: relative;
-        }
-
-        header h1 {
-            font-size: 2.5rem;
-            margin: 0;
-            text-shadow: 0 0 10px var(--term-glow);
-            letter-spacing: 2px;
-        }
-
-        
-        .cursor {
-            display: inline-block;
-            width: 10px;
-            height: 1em;
-            background-color: var(--term-glow);
-            animation: blink 1s step-end infinite;
-        }
-
-        @keyframes blink { 50% { opacity: 0; } }
-
-        header p {
-            font-size: 1.1rem;
-            color: #DCCBFF;
-            margin-top: 0.5rem;
-            opacity: 0.9;
-        }
-
-        
-        section {
-            max-width: 900px;
-            margin: 2rem auto;
-            padding: 1.5rem;
-            background-color: var(--panel-bg);
-            border: 1px solid var(--border-color);
-            box-shadow: 0 0 15px rgba(51, 0, 77, 0.5);
-            border-radius: 4px;
-            position: relative;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        section:hover {
-            box-shadow: 0 0 25px rgba(92, 255, 255, 0.15);
-            border-color: var(--term-glow);
-        }
-
-        h2 {
-            margin-top: 0;
-            color: var(--term-glow);
-            border-bottom: 1px dashed var(--border-color);
-            padding-bottom: 0.5rem;
-            text-transform: uppercase;
-            font-size: 1.4rem;
-        }
-
-        
-        .grid-list {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 10px;
-            list-style: none;
-            padding: 0;
-        }
-        
-        @media (max-width: 600px) {
-            .grid-list { grid-template-columns: 1fr; }
-        }
-
-        .grid-list li {
-            background: rgba(51, 0, 77, 0.12);
-            padding: 8px;
-            border-left: 2px solid var(--term-glow);
-        }
-
-        
-        .project-list {
-            list-style: none;
-            padding: 0;
-        }
-        
-        .project-list li {
-            background: rgba(0, 0, 0, 0.3);
-            margin-bottom: 1rem;
-            padding: 1rem;
-            border: 1px solid #333;
-            transition: all 0.3s ease;
-        }
-
-        .project-list li:hover {
-            border-color: var(--term-glow);
-            transform: translateX(5px);
-        }
-
-        
-        .project-link {
-            color: var(--term-green);
-            text-decoration: none;
-            font-weight: bold;
-            font-size: 1.1rem;
-            border-bottom: 1px var(--term-glow);
-            transition: all 0.2s;
-        }
-
-        .project-link:hover {
-            color: var(--term-glow);
-            text-shadow: 0 0 8px var(--term-glow);
-            border-bottom: 1px solid var(--term-glow);
-        }
-
-        
-        a.tag {
-            background-color: var(--border-color);
-            color: var(--term-glow);
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            border-radius: 4px;
-            margin-left: 8px;
-            border: 1px solid var(--term-glow);
-            vertical-align: middle;
-            text-decoration: none;
-            transition: background 0.3s, color 0.3s;
-            display: inline-block;
-        }
-
-        a.tag:hover {
-            background-color: var(--term-glow);
-            color: #050505;
-            box-shadow: 0 0 10px var(--term-glow);
-            cursor: pointer;
-        }
-        
-        
-        span.tag {
-            background-color: var(--border-color);
-            color: var(--term-glow);
-            padding: 2px 8px;
-            font-size: 0.75rem;
-            border-radius: 4px;
-            margin-left: 8px;
-            border: 1px solid var(--term-glow);
-            vertical-align: middle;
-        }
-
-        
-        .social-grid {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            margin-top: 1rem;
-        }
-
-        .btn-social {
-            text-decoration: none;
-            color: #000;
-            background-color: var(--term-glow);
-            padding: 0.8rem 1.5rem;
-            font-weight: bold;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            border: 2px solid var(--term-glow);
-            transition: all 0.3s;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-        }
-
-        .btn-social:hover {
-            background-color: transparent;
-            color: var(--term-glow);
-            box-shadow: 0 0 15px var(--term-glow);
-            transform: translateY(-2px);
-        }
-
-        
-        .discord-btn { background-color: #5865F2; border-color: #5865F2; color: white; }
-        .discord-btn:hover { color: #5865F2; background-color: transparent; box-shadow: 0 0 15px #5865F2; }
-
-        .youtube-btn { background-color: #FF0000; border-color: #FF0000; color: white; }
-        .youtube-btn:hover { color: #FF0000; background-color: transparent; box-shadow: 0 0 15px #FF0000; }
-        
-        .kofi-btn { background-color: #FF5E5B; border-color: #FF5E5B; color: white; }
-        .kofi-btn:hover { color: #FF5E5B; background-color: transparent; box-shadow: 0 0 15px #FF5E5B; }
-        
-        .email-btn { background-color: #20B2AA; border-color: #20B2AA; color: white; }
-        .email-btn:hover { color: #20B2AA; background-color: transparent; box-shadow: 0 0 15px #20B2AA; }
-
-       
-        .btn-commission {
-            background-color: var(--term-glow);
-            color: #050505;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            font-weight: bold;
-            border: 1px solid var(--term-glow);
-            display: inline-block;
-            margin-top: 10px;
-            text-transform: uppercase;
-            font-size: 0.9rem;
-            box-shadow: 0 0 5px rgba(153,0,255,0.4);
-            transition: all 0.3s ease;
-        }
-        .btn-commission:hover {
-            background-color: transparent;
-            color: var(--term-glow);
-            box-shadow: 0 0 15px rgba(153,0,255,0.45);
-        }
-
-      
-        h2 {
-            position: relative;
-            display: inline-block;
-        }
-
-        .hover-hint {
-            position: absolute;
-            left: 0;
-            top: 100%;
-            margin-top: 8px;
-            font-size: 0.8rem;
-            color: var(--term-green);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            pointer-events: none;
-            white-space: nowrap;
-            text-transform: none;
-            font-weight: normal;
-            letter-spacing: normal;
-        }
-
-        h2:hover .hover-hint {
-            opacity: 0.6;
-        }
-
-       
-        .time-display {
-            text-align: right;
-            font-size: 0.9rem;
-            color: #555;
-            margin-top: -10px;
-        }
-    </style>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body>
+    <main class="hub-island">
+        <!-- Left Column -->
+        <div class="hub-col">
+            <section class="card hero-card">
+                <div class="hero-banner"></div>
+                <div class="hero-body">
+                    <div class="hero-top">
+                        <img class="hero-avatar" src="assets/avatar.png" alt="Sl33py_Dev">
+                        <div class="clock" id="localClock">Local Time: <span id="clockValue">Loading...</span></div>
+                    </div>
+                    <h1 class="hero-name">Sl33py_Dev</h1>
+                    <div class="hero-meta">
+                        <span>@Sl33py_Dev</span>
+                        <span class="tag">He/Him (Any Really)</span>
+                        <span class="status-pill" id="discordStatus" data-discord-id="487737467966062602">
+                            <i class="fas fa-circle"></i>
+                            <span id="discordStatusLabel">Vibing</span>
+                        </span>
+                    </div>
+                    <p class="hero-bio">Voice Actor, Minecraft Mod Developer</p>
+                </div>
+            </section>
 
-    <header>
-        <h1>Sl33py's Terminal<span class="cursor">_</span></h1>
-        <p>Developer | Cosplay Artist</p>
-    </header>
+            <section class="card">
+                <h2>About Me</h2>
+                <p>
+                    <strong>Handle:</strong> "Sl33py_Dev"<br>
+                    <strong>Pronouns:</strong> He/Him (Any Really)
+                </p>
 
-    <section class="connect" style="text-align: center;">
-        <h2>Establish Connection</h2>
-        <div class="social-grid">
-            <a href="https://discord.gg/gCkR7p8KG5" target="_blank" class="btn-social discord-btn">
-                <i class="fab fa-discord"></i> Join Discord
-            </a>
-            <a href="https://www.youtube.com/@Sl33py_Dev" target="_blank" class="btn-social youtube-btn">
-                <i class="fab fa-youtube"></i> YouTube
-            </a>
-            <a href="https://ko-fi.com/V7V41TGOXO" target="_blank" class="btn-social kofi-btn">
-                <i class="fas fa-mug-hot"></i> Support (Ko-fi)
-            </a>
-            <a href="mailto:sl33pydev@gmail.com" class="btn-social email-btn">
-                <i class="fas fa-envelope"></i> Email
-            </a>
-            <a href="https://linktr.ee/Sl33py_Dev" target="_blank" class="btn-social">
-                <i class="fas fa-link"></i> Linktree
-            </a>
+                <h3>Languages</h3>
+                <ul class="info-grid">
+                    <li>Java (Minecraft Modding Fabric/Forge/NeoForge/Quilt)</li>
+                    <li>Python &amp; MPython</li>
+                    <li>C++ &amp; C# (very rusty)</li>
+                    <li>HTML &amp; JavaScript</li>
+                    <li>Lua &amp; Luau</li>
+                </ul>
+
+                <h3>Software</h3>
+                <ul class="info-grid">
+                    <li><strong>IDE:</strong> IntelliJ, VS Code</li>
+                    <li><strong>Git:</strong> GitHub, GitLab</li>
+                    <li><strong>CAD:</strong> Fusion 360, Blender</li>
+                    <li><strong>Eng:</strong> EasyEDA</li>
+                </ul>
+            </section>
+
+            <section class="card">
+                <h2>Former Projects</h2>
+                <ul class="project-grid">
+                    <li class="project-item">
+                        <div class="project-head">
+                            <a class="project-link" data-series="endlessLabyrinth">FNaF: Endless Labyrinth <i class="fas fa-play-circle"></i></a>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                            <a href="https://www.youtube.com/@CsaNvva" target="_blank" rel="noopener" class="tag">OmazMZ</a>
+                        </div>
+                        <small class="project-role">Former Main Mod Developer &amp; Voice Actor.</small>
+                    </li>
+
+                    <li class="project-item">
+                        <div class="project-head">
+                            <span class="project-title">FNaF: The Pizzeria Franchise Return</span>
+                            <span class="badge-hold">ON HOLD</span>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                            <a href="https://www.youtube.com/@CsaNvva" target="_blank" rel="noopener" class="tag">OmazMZ</a>
+                        </div>
+                        <small class="project-role">Former Main Mod Developer &amp; Voice Actor.</small>
+                    </li>
+
+                    <li class="project-item is-cancelled">
+                        <div class="project-head">
+                            <a class="project-link" data-cancel="true">MNaF (The Flipside)</a>
+                            <span class="badge-cancelled">Flipside Productions - CANCELLED</span>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                        </div>
+                        <small class="project-role">
+                            Former Main Mod Developer &amp; Voice Actor.
+                            <a class="cancel-link" data-cancel="true">[Reason for Cancellation]</a>
+                        </small>
+                    </li>
+
+                    <li class="project-item is-cancelled">
+                        <div class="project-head">
+                            <a class="project-link" data-cancel="true">Poppy Playtime Together Again</a>
+                            <span class="badge-cancelled">Flipside Productions - CANCELLED</span>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                        </div>
+                        <small class="project-role">
+                            Former Main Mod Developer &amp; Voice Actor.
+                            <a class="cancel-link" data-cancel="true">[Reason for Cancellation]</a>
+                        </small>
+                    </li>
+
+                    <li class="project-item is-cancelled">
+                        <div class="project-head">
+                            <a class="project-link" data-cancel="true">TimeLord Tales</a>
+                            <span class="badge-cancelled">Flipside Productions - CANCELLED</span>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                        </div>
+                        <small class="project-role">
+                            Mod Developer
+                            <a class="cancel-link" data-cancel="true">[Reason for Cancellation]</a>
+                        </small>
+                    </li>
+                </ul>
+            </section>
+
+            <section class="card activity-card">
+                <h2>Activity &amp; Commits</h2>
+                <div class="heatmap-box" id="activityHeatmap" data-feed-url="https://gist.githubusercontent.com/Sl33pyDev/81ccd10028ec34a8f5ed4c783fad889c/raw/live-feed.json">
+                    <div class="heatmap-head">
+                        <span class="heatmap-summary" id="heatmapSummary">Activity Heatmap</span>
+                        <div class="heatmap-ranges">
+                            <button type="button" class="range-btn" data-range="30">30D</button>
+                            <button type="button" class="range-btn active" data-range="90">90D</button>
+                            <button type="button" class="range-btn" data-range="180">6M</button>
+                            <button type="button" class="range-btn" data-range="365">1Y</button>
+                        </div>
+                    </div>
+                    <div class="heatmap-scroll">
+                        <div class="heatmap-grid" id="heatmapGrid"></div>
+                    </div>
+                </div>
+            </section>
         </div>
-    </section>
 
-    <section class="intro">
-        <h2>// Statement</h2>
-        <p>Welcome to my portfolio. I am a developer and hardware engineer. I work with a mix of software engineering (Java, C++) with physical hardware design (PCBs, Robotics) and Cosplaying.</p>
-        <p>Currently enrolled in the <strong>Google Developer Premium Program</strong> and <strong>Boot.dev</strong>.</p>
-    </section>
+        <!-- Right Column -->
+        <div class="hub-col">
+            <section class="card">
+                <h2>Socials / Links</h2>
+                <div class="social-pills">
+                    <a href="https://discord.gg/gCkR7p8KG5" target="_blank" rel="noopener" class="social-pill discord">
+                        <i class="fab fa-discord"></i><span>Join Discord</span>
+                    </a>
+                    <a href="https://www.youtube.com/@Sl33py_Dev" target="_blank" rel="noopener" class="social-pill youtube">
+                        <i class="fab fa-youtube"></i><span>YouTube</span>
+                    </a>
+                    <a href="https://ko-fi.com/V7V41TGOXO" target="_blank" rel="noopener" class="social-pill kofi">
+                        <i class="fas fa-mug-hot"></i><span>Support (Ko-fi)</span>
+                    </a>
+                    <a href="mailto:sl33pydev@gmail.com" class="social-pill">
+                        <i class="fas fa-envelope"></i><span>Email</span>
+                    </a>
+                    <a href="https://linktr.ee/Sl33py_Dev" target="_blank" rel="noopener" class="social-pill linktree">
+                        <i class="fas fa-link"></i><span>Linktree</span>
+                    </a>
+                </div>
+            </section>
 
-    <section class="profile">
-        <div class="time-display">Local Time: <span id="localTime">Loading...</span></div>
-        <h2>// System Specs (About Me)</h2>
-        <p><strong>User:</strong> "Sl33py_Dev"<br>
-        <strong>Pronouns:</strong> He/Him(Any Really)</p>
-        
-        <h3>Languages</h3>
-        <ul class="grid-list">
-            <li>Java (Minecraft Modding Fabric/Forge)</li>
-            <li>Python & MPython</li>
-            <li>C++ & C#</li>
-            <li>JavaScript & Batch</li>
-            <li>HTML</li>
-        </ul>
+            <section class="card">
+                <h2>Current Favorite Song</h2>
+                <iframe
+                    class="spotify-embed"
+                    src="https://open.spotify.com/embed/track/1AslaQYl1cMb1ItQKmtJer?utm_source=generator"
+                    width="100%"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy">
+                </iframe>
+                <small class="caption">Vibe with mee</small>
+            </section>
 
-        <h3>Tools & Hardware</h3>
-        <ul class="grid-list">
-            <li><strong>IDE:</strong> IntelliJ, VS Code</li>
-            <li><strong>Git:</strong> GitHub, GitLab</li>
-            <li><strong>CAD:</strong> Fusion 360, Blender</li>
-            <li><strong>Eng:</strong> EasyEDA Pro, Anycubic</li>
-        </ul>
-    </section>
+            <section class="card">
+                <h2>Gallery</h2>
+                <div class="gallery-grid">
+                    <figure class="gallery-item">
+                        <img src="assets/setup.jpg" alt="My Setup">
+                        <figcaption>My Setup</figcaption>
+                    </figure>
+                    <figure class="gallery-item">
+                        <img src="assets/camera-mod.png" alt="Testing of my camera mod :3">
+                        <figcaption>Testing of my camera mod :3</figcaption>
+                    </figure>
+                </div>
+            </section>
 
-    <section class="specs">
-        <h2>// Hardware Configuration (PC)</h2>
-        <ul class="grid-list">
-            <li><strong>CPU:</strong> Ryzen 5 5600</li>
-            <li><strong>GPU:</strong> MSI RTX 3060 12GB</li>
-            <li><strong>RAM:</strong> 32GB DDR4-3600 T-force Delta 2x16GB</li>
-            <li><strong>Cooler:</strong> ID-COOLING Frostflow X 240</li>
-            <li><strong>SSD 1:</strong> 2TB Samsung 990 EVO+</li>
-            <li><strong>SSD 2:</strong> 512GB Sabrent Rocket</li>
-            <li><strong>MoBo:</strong> Asus PRIME B550-PLUS</li>
-            <li><strong>Case:</strong> Asus TUF GT502</li>
-            <li><strong>PSU:</strong> Be Quiet Pure Power 12M 1000W</li>
-            <li><strong>Mic:</strong> FIFINE T669</li>
-            <li><strong>Headphones:</strong> Audio-Technica ATH-M20x</li>
-            <li><strong>Display:</strong> AOC 24G4 (180 Hz)</li>
-        </ul>
-    </section>
+            <section class="card">
+                <h2>Computer Specifications</h2>
+                <table class="specs-table">
+                    <tbody>
+                        <tr><th>CPU</th><td>Ryzen 5 5600</td></tr>
+                        <tr><th>GPU</th><td>MSI Ventus 3X RTX 3060 12GB</td></tr>
+                        <tr><th>RAM</th><td>32GB DDR4-3600 T-force Delta 2x16GB</td></tr>
+                        <tr><th>SSD 1</th><td>2TB Samsung 990 EVO+</td></tr>
+                        <tr><th>Motherboard</th><td>Asus PRIME B550-PLUS</td></tr>
+                        <tr><th>Case</th><td>Asus TUF GT502</td></tr>
+                        <tr><th>PSU</th><td>Be Quiet Pure Power 12M 1000W</td></tr>
+                        <tr><th>Microphone</th><td>FIFINE AM8T Pro</td></tr>
+                        <tr><th>Headphones</th><td>beyerdynamic DT 770 Pro</td></tr>
+                        <tr><th>Display</th><td>AOC 24G4 (180 Hz)</td></tr>
+                        <tr><th>Mixer</th><td>Elgato Stream Deck + Elgato XLR Dock MK.2</td></tr>
+                    </tbody>
+                </table>
+            </section>
 
-    <section class="projects">
-        <h2>// Active Processes (Projects)</h2>
-        <ul class="project-list">
-            <!-- MNaF Project -->
-            <li class="is-cancelled">
-                <a href="https://youtube.com/playlist?list=PLar8otDrQ_UdwIbmPXHeQsFwZYc0kdTun&si=ozwA1xLQ0-Vn7odL" target="_blank" class="project-link">
-                    MNaF (The Flipside)
-                </a> 
-                <span class="badge-cancelled">CANCELLED</span>
-                <a href="https://youtube.com/@flipside_production?si=8-W7V5b1oAq0kQwY" target="_blank" class="tag">Flipside Productions</a>
-                <br>
-                <small>Main Mod Developer & Voice Actor.</small>
-            </li>
+            <section class="card">
+                <h2>Projects</h2>
+                <ul class="project-list">
+                    <li class="project-item">
+                        <div class="project-head">
+                            <a class="project-link" data-series="manorOfMystery">Manor Of Mystery <i class="fas fa-play-circle"></i></a>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                            <a href="https://youtube.com/@darkdogplayz3793" target="_blank" rel="noopener" class="tag">Darkdogplayz</a>
+                        </div>
+                        <small class="project-role">Main Mod Developer &amp; Body Actor &amp; Voice Actor.</small>
+                    </li>
 
-            <li>
-                <strong style="font-size: 1.1rem;">Timelord Tales</strong> 
-                <a href="https://youtube.com/@flipside_production?si=8-W7V5b1oAq0kQwY" target="_blank" class="tag">Flipside Productions</a>
-                <br>
-                <small>Main Mod Developer.</small>
-            </li>
-            <!-- Poppy Playtime Project -->
-            <li class="is-cancelled">
-                <strong style="font-size: 1.1rem;">Poppy Playtime Together Again</strong> 
-                <span class="badge-cancelled">CANCELLED</span>
-                <a href="https://youtube.com/@flipside_production?si=8-W7V5b1oAq0kQwY" target="_blank" class="tag">Flipside Productions</a>
-                <br>
-                <small>Main Mod Developer & Voice Actor.</small>
-            </li>
-            <li>
-                <strong style="font-size: 1.1rem;">FNaF: The Pizzeria Franchise Return</strong> 
-                <a href="https://www.youtube.com/@CsaNvva" target="_blank" class="tag">OmazMZ</a>
-                <br>
-                <small>Co Mod Developer & Voice Actor.</small>
-            </li>
-            <li>
-                <strong style="font-size: 1.1rem;">FNaF: Endless Labyrinth</strong> 
-                <a href="https://www.youtube.com/@CsaNvva" target="_blank" class="tag">OmazMZ</a>
-                <br>
-                <small>Co Mod Developer & Voice Actor.</small>
-            </li>
-            <li>
-                <a href="https://youtube.com/playlist?list=PLpglIuWgsORG_42_OYNX0RPqHPEMdiS8d&si=O6f2JAPJGe6IAlYI" target="_blank" class="project-link">
-                    Fredbear and Friends
-                </a> 
-                <a href="https://youtube.com/@darkdogplayz3793?si=U5-Xx9KE0doy_Vf9" target="_blank" class="tag">Darkdogplayz</a>
-                <br>
-                <small>Main Mod Developer & Backup Voice Actor.</small>
-            </li>
-            <li style="opacity: 0.7; border-style: dashed;">
-                <span style="font-size: 1.1rem;">[REDACTED]</span> 
-                <a href="https://youtube.com/@flipside_production?si=8-W7V5b1oAq0kQwY" target="_blank" class="tag">Flipside Productions</a>
-                <a href="https://youtube.com/@darkdogplayz3793?si=U5-Xx9KE0doy_Vf9" target="_blank" class="tag">Darkdogplayz</a>
-                <a href="https://www.youtube.com/@CsaNvva" target="_blank" class="tag">OmazMZ</a>
-                <a href="https://youtube.com/@blue_lunarmoon" target="_blank" class="tag">Lunar Blue</a>
-                <br>
-                <small><em>4x Unannounced Projects currently in development (Hidden).</em></small>
-            </li>
-        </ul>
-    </section>
+                    <li class="project-item">
+                        <div class="project-head">
+                            <a class="project-link" data-series="fredbearAndFriends">Fredbear and Friends <i class="fas fa-play-circle"></i></a>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">MC</span>
+                            <span class="tag">Series</span>
+                            <a href="https://youtube.com/@darkdogplayz3793" target="_blank" rel="noopener" class="tag">Darkdogplayz</a>
+                        </div>
+                        <small class="project-role">Main Mod Developer &amp; Backup Voice Actor &amp; Body Actor.</small>
+                    </li>
 
-    <section class="services">
-        <h2>// Active Services</h2>
-        <div style="border-left: 2px solid var(--term-glow); padding-left: 15px; margin-bottom: 20px;">
-            <p>
-                <strong style="font-size: 1.2rem;">Custom Minecraft Mod (Java)</strong> 
-                <span class="tag">OPEN</span>
-            </p>
-            <p>I will code a custom Fabric/Forge mod based on your ideas. Base price covers simple items/blocks.</p>
-            <p style="font-size: 0.9rem; opacity: 0.8;">
-                <em>Add-ons available: Source Code ($10), Custom License ($5).</em>
-            </p>
-            <a href="https://ko-fi.com/c/08232eab28" target="_blank" class="btn-commission">
-                <i class="fas fa-shopping-cart"></i> Order on Ko-fi ($15+)
-            </a>
+                    <li class="project-item">
+                        <div class="project-head">
+                            <span class="project-title">Bringing Back The 80s</span>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">RBX</span>
+                            <span class="tag">Personal</span>
+                            <span class="tag">Game</span>
+                            <a href="https://youtube.com/@Sl33py_Dev" target="_blank" rel="noopener" class="tag">Sl33py_Dev</a>
+                        </div>
+                        <small class="project-role">Lead Developer. A mix of crime scene cleaner and house flipper with psychological horror elements.</small>
+                    </li>
+
+                    <li class="project-item is-redacted">
+                        <div class="project-head">
+                            <span class="project-title">[REDACTED]</span>
+                        </div>
+                        <div class="project-tags">
+                            <span class="tag">Series</span>
+                            <span class="tag">Lunar Blue</span>
+                        </div>
+                        <small class="project-role">1x Unannounced Projects currently in development (Hidden).</small>
+                    </li>
+                </ul>
+            </section>
         </div>
-    </section>
+    </main>
 
-    <section class="music">
-        <h2>// Audio Stream :3
-            <span class="hover-hint">When stuck, come here for a hint in the upcoming lore for one of the series I work on—or maybe a tease of a future project ;3</span>
-        </h2>
-        <iframe style="border-radius:12px" 
-            src="https://open.spotify.com/embed/track/28MHnTAirsyjq1xhUgNr6i?utm_source=generator" 
-            width="100%" height="152" frameborder="0" 
-            title="When stuck, come here for a hint in the upcoming lore for one of the series I work on—or maybe a tease of a future project ;3"
-            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" 
-            loading="lazy">
-        </iframe>
-    </section>
+    <!-- Modals -->
+    <div id="videoModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" data-close-modal="videoModal">&times;</span>
+            <h2 id="modalTitle">Series Title</h2>
+            <div id="videoList"></div>
+        </div>
+    </div>
 
-    <script>
-        function updatePacificTime() {
-            const now = new Date();
-            let utc = now.getTime() + (now.getTimezoneOffset() * 60000);
-            let pacificOffset = -7; 
-            let month = now.getMonth();
-            if (month < 2 || month > 10) pacificOffset = -8; 
-            let pacific = new Date(utc + (3600000 * pacificOffset));
-            document.getElementById("localTime").textContent = pacific.toLocaleString('en-US', {
-                hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: true
-            }) + ' PT';
-        }
-        setInterval(updatePacificTime, 1000);
-        updatePacificTime();
-    </script>
+    <div id="cancelModal" class="modal-overlay">
+        <div class="modal-content cancel-border">
+            <span class="close-btn" data-close-modal="cancelModal">&times;</span>
+            <div id="cancelModalBody"></div>
+        </div>
+    </div>
+
+    <div id="commitsModal" class="modal-overlay">
+        <div class="modal-content">
+            <span class="close-btn" data-close-modal="commitsModal">&times;</span>
+            <h2 id="commitsModalTitle">Activity</h2>
+            <div id="commitsModalBody"></div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
-
