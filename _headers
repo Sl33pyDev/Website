@@ -1,0 +1,11 @@
+/*
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://cdnjs.cloudflare.com; img-src 'self' data: blob: https://i.ytimg.com https://*.githubusercontent.com; font-src 'self' https://cdnjs.cloudflare.com; connect-src 'self' https://api.github.com https://gist.githubusercontent.com https://api.lanyard.rest https://cloudflareinsights.com; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://open.spotify.com; media-src 'self'; worker-src 'self'; manifest-src 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: accelerometer=(), ambient-light-sensor=(), autoplay=(self "https://www.youtube.com" "https://open.spotify.com"), battery=(), camera=(), display-capture=(), document-domain=(), encrypted-media=(self "https://www.youtube.com" "https://open.spotify.com"), fullscreen=(self "https://www.youtube.com" "https://open.spotify.com"), geolocation=(), gyroscope=(), hid=(), idle-detection=(), magnetometer=(), microphone=(), midi=(), payment=(), picture-in-picture=(self "https://www.youtube.com"), publickey-credentials-get=(), screen-wake-lock=(), serial=(), sync-xhr=(), usb=(), xr-spatial-tracking=()
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Resource-Policy: same-origin
+  X-Permitted-Cross-Domain-Policies: none
+  X-XSS-Protection: 0
+  X-DNS-Prefetch-Control: off
