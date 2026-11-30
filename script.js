@@ -421,7 +421,7 @@ function renderEpisodePlayer(seriesKey, activeIndex) {
             + '<div class="sidebar-header">Episodes (' + data.episodes.length + ')</div>'
             + '<div class="ep-picker-list">'
             + data.episodes.map((item, i) =>
-                '<button class="ep-picker-btn ' + (i === activeIndex ? 'active' : '') + '" onclick="renderEpisodePlayer(\'' + seriesKey + '\',' + i + ')">'
+                '<button type="button" class="ep-picker-btn ' + (i === activeIndex ? 'active' : '') + '" data-ep-series="' + seriesKey + '" data-ep-index="' + i + '">'
                 + '<span>' + (i + 1) + '</span><span>' + item.title + '</span></button>'
             ).join('')
             + '</div></div></div>';
@@ -452,6 +452,11 @@ function closeModal(id) {
 }
 
 document.addEventListener('click', (e) => {
+    const epBtn = e.target.closest('[data-ep-series]');
+    if (epBtn) {
+        renderEpisodePlayer(epBtn.getAttribute('data-ep-series'), Number(epBtn.getAttribute('data-ep-index')));
+        return;
+    }
     const seriesTrigger = e.target.closest('[data-series]');
     if (seriesTrigger) {
         openSeriesModal(seriesTrigger.getAttribute('data-series'));
