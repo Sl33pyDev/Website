@@ -19,7 +19,7 @@
 
 body {
     margin: 0;
-    padding: 28px 16px 56px;
+    padding: 28px 16px 28px;
     background-color: var(--bg-page);
     background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
     background-size: 20px 20px;
