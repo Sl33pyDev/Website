@@ -43,7 +43,7 @@ but it stops you from what they call "falling" or atleast reset it and questione
 
 also said something about it helps when your about to turn?...
 
-Turn into what?...
+Turn into what?...(Scribble: Its Vitamins)
 
 i have to take some of the medicine every hour...
 
@@ -58,7 +58,7 @@ Goldie was missing i woke up and went down to the yard...
 
 and he was just gone no one seen anything...
 
-even the kid that goldie was with olive.. i think it was also gone...
+even the kid that goldie was with, olive.. i think it was also gone...
 
 where did they go.. what happened to them... what is this place...
 
@@ -77,8 +77,6 @@ There I met Mr rabbit.. It was an execution.. surprisingly it didnt bother me...
 
 another thing my medicine seems to not be lasting as long or affects as strong as before i keep hearing things and seeing things...
 
-why does it feel wrong but Right?...
-
 one thing i forgot to mention on day 1 is when i first awoke my arm hurt alot like it was broken...
 
 it was wrapped up still hurt i dont know what caused it still to this day it still hurts...
@@ -87,6 +85,8 @@ now im waiting to be allowed to head home to get more medicine im borrowing some
 
 Went back watched a fight then went to sleep...
 
+
+Out of date
 ---
 
 ## Images
@@ -111,9 +111,9 @@ Went back watched a fight then went to sleep...
 
 ### Newer Outfit ingame
 ![Ingame Outfit](image-6.png)
-
-![alt text](image-8.png)
-
-![alt text](image-9.png)
-
-![alt text](image-10.png)
+### The Myth JackLogic
+![The myth JackLogic](image-8.png)
+### Random Picture
+![Random pic](image-9.png)
+### Being carried???
+![Being carried???](image-10.png)
