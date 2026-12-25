@@ -443,15 +443,46 @@ function openCancelModal() {
     document.body.style.overflow = 'hidden';
 }
 
+let moonModalController = null;
+function openMoonModal() {
+    const modal = document.getElementById('moonModal');
+    const body = document.getElementById('moonModalBody');
+    const status = document.getElementById('moonModalStatus');
+    const refreshBtn = document.getElementById('moonModalRefresh');
+    if (!modal || !body || !window.MoonViewer) return;
+
+    if (!moonModalController) {
+        moonModalController = window.MoonViewer.createController({
+            bodyEl: body,
+            statusEl: status,
+            scrollEl: modal.querySelector('.modal-content'),
+            isActive: () => modal.style.display === 'block'
+        });
+        if (refreshBtn) {
+            refreshBtn.addEventListener('click', () => moonModalController.refresh(false));
+        }
+    }
+
+    modal.style.display = 'block';
+    document.body.style.overflow = 'hidden';
+    moonModalController.refresh(true);
+    moonModalController.startPolling();
+}
+
 function closeModal(id) {
     const modal = document.getElementById(id);
     if (!modal) return;
     modal.style.display = 'none';
     if (id === 'videoModal') document.getElementById('videoList').innerHTML = '';
+    if (id === 'moonModal' && moonModalController) moonModalController.stopPolling();
     document.body.style.overflow = '';
 }
 
 document.addEventListener('click', (e) => {
+    if (e.target.closest('[data-moon-open]')) {
+        openMoonModal();
+        return;
+    }
     const epBtn = e.target.closest('[data-ep-series]');
     if (epBtn) {
         renderEpisodePlayer(epBtn.getAttribute('data-ep-series'), Number(epBtn.getAttribute('data-ep-index')));
@@ -473,5 +504,20 @@ document.addEventListener('click', (e) => {
     }
     if (e.target.classList && e.target.classList.contains('modal-overlay')) {
         closeModal(e.target.id);
+    }
+});
+
+document.addEventListener('keydown', (e) => {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target && e.target.closest && e.target.closest('[data-moon-open]')) {
+        e.preventDefault();
+        openMoonModal();
+        return;
+    }
+    if (e.key === 'Escape') {
+        const lightbox = document.querySelector('.moon-lightbox.open');
+        if (lightbox) return;
+        document.querySelectorAll('.modal-overlay').forEach(m => {
+            if (m.style.display === 'block') closeModal(m.id);
+        });
     }
 });

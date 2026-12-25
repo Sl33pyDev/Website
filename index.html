@@ -168,14 +168,14 @@
                 <h2>Current Favorite Song</h2>
                 <iframe
                     class="spotify-embed"
-                    src="https://open.spotify.com/embed/track/1AslaQYl1cMb1ItQKmtJer?utm_source=generator"
+                    src="https://open.spotify.com/embed/track/5vWNbAuNNV5DzcGTIIkO6M?utm_source=generator"
                     width="100%"
                     height="152"
                     frameborder="0"
                     allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                     loading="lazy">
                 </iframe>
-                <small class="caption">Vibe with mee</small>
+                <small class="caption">"Love for our lord and savior, Mr. Rabbit." — <span class="moon-trigger" data-moon-open tabindex="0" role="button" aria-label="Moon">Moon</span></small>
             </section>
 
             <section class="card">
@@ -290,6 +290,26 @@
         </div>
     </div>
 
+    <div id="moonModal" class="modal-overlay">
+        <div class="modal-content moon-modal-content">
+            <span class="close-btn" data-close-modal="moonModal">&times;</span>
+            <div class="moon-modal-head">
+                <h2 class="moon-modal-title">Moon</h2>
+                <div class="moon-modal-actions">
+                    <span class="moon-status" id="moonModalStatus"><span class="moon-status-dot"></span>Connecting...</span>
+                    <button type="button" class="moon-icon-btn" id="moonModalRefresh" title="Refresh" aria-label="Refresh">
+                        <i class="fas fa-rotate-right"></i>
+                    </button>
+                    <a href="/ocs/moon" class="moon-icon-btn" title="Open /ocs/moon" aria-label="Open full page">
+                        <i class="fas fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+            </div>
+            <div id="moonModalBody" class="moon-article"></div>
+        </div>
+    </div>
+
+    <script src="/ocs/moon-viewer.js" defer></script>
     <script src="/script.js" defer></script>
 </body>
 </html>
